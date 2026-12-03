@@ -1,3 +1,12 @@
+import AdminApplications from '@/views/admin/applications/AdminApplications.vue'
+import AdminCategories from '@/views/admin/categories/AdminCategories.vue'
+import AdminCompanies from '@/views/admin/companies/AdminCompanies.vue'
+import Dashboard from '@/views/admin/dashboard/Dashboard.vue'
+import AdminJobSeekers from '@/views/admin/job_seeker/AdminJobSeekers.vue'
+import AdminJobs from '@/views/admin/jobs/AdminJobs.vue'
+import AdminSavedJobs from '@/views/admin/jobs/AdminSavedJobs.vue'
+import AdminProfile from '@/views/admin/profile/AdminProfile.vue'
+import AdminResumes from '@/views/admin/resumes/AdminResumes.vue'
 import Login from '@/views/auth/Login.vue'
 import Register from '@/views/auth/Register.vue'
 import Home from '@/views/guest/Home.vue'
@@ -64,7 +73,47 @@ const router = createRouter({
     {
       path: '/profile',
       component: MyProfile
-    }
+    },
+
+    //Admin
+     {
+      path: '/dashboard',
+      component: Dashboard
+    },
+    {
+      path: '/categories',
+      component: AdminCategories
+    },
+    {
+      path: '/companies',
+      component: AdminCompanies
+    },
+    {
+      path: '/jobs',
+      component: AdminJobs
+    },
+    {
+      path: '/job-seeker-profiles',
+      component: AdminJobSeekers
+    },
+    {
+      path: '/resumes',
+      component: AdminResumes
+    },
+    {
+      path: '/applications',
+      component: AdminApplications
+    },
+    {
+      path: '/saved-jobs',
+      component: AdminSavedJobs
+    },
+    {
+      path: '/admin-profile',
+      component: AdminProfile
+    },
+    
+
   ],
 })
 
