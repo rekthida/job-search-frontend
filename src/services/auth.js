@@ -15,6 +15,11 @@ export const loginAPI = (formData) => {
 export const fetchMeAPI = () => {
     return api.get('/me');
 };
+// UPDATE PROFILE
+export const updateProfileAPI = async (formData) => {
+    const response = await api.put('/profile', formData)
+    return response.data
+}
 
 // Logout
 export const logoutAPI = () => {

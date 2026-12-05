@@ -6,7 +6,8 @@ import {
     registerAPI,
     loginAPI,
     fetchMeAPI,
-    logoutAPI
+    logoutAPI,
+    updateProfileAPI
 } from '../services/auth';
 
 export const useAuthStore = defineStore('auth', () => {
@@ -93,6 +94,33 @@ export const useAuthStore = defineStore('auth', () => {
             loading.value = false;
         }
     };
+    // Update Profile
+const updateProfile = async (formData) => {
+    loading.value = true;
+    error.value = null;
+
+    try {
+        const response = await updateProfileAPI(formData);
+
+        user.value = response.data.user;
+
+        localStorage.setItem(
+            'user',
+            JSON.stringify(user.value)
+        );
+
+        return response;
+
+    } catch (err) {
+        error.value = err.response?.data?.message
+            || 'Failed to update profile';
+
+        throw err;
+
+    } finally {
+        loading.value = false;
+    }
+};
 
     // Logout
     const logout = async () => {
@@ -122,6 +150,7 @@ export const useAuthStore = defineStore('auth', () => {
         register,
         login,
         fetchMe,
+        updateProfile,
         logout,
     };
 });

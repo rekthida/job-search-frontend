@@ -15,6 +15,7 @@ import NoAccount from '@/views/guest/profile/NoAccount.vue'
 import MyApplication from '@/views/job_seeker/application/MyApplication.vue'
 import HomeView from '@/views/job_seeker/home/HomeView.vue'
 import SavedJob from '@/views/job_seeker/job/SavedJob.vue'
+import EditProfile from '@/views/job_seeker/profile/EditProfile.vue'
 import MyProfile from '@/views/job_seeker/profile/MyProfile.vue'
 import MyResume from '@/views/job_seeker/resumes/MyResume.vue'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -73,6 +74,10 @@ const router = createRouter({
     {
       path: '/profile',
       component: MyProfile
+    },
+    {
+      path: '/profile/edit',
+      component: EditProfile
     },
 
     //Admin

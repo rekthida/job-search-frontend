@@ -22,11 +22,11 @@ const authStore = useAuthStore()
         <div v-if="authStore.user" class="max-w-6xl mx-auto">
             <div class="mb-6">
                 <RouterLink to="/home">
-                <button
-                    class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-blue-600 transition">
-                    <ArrowLeft :size="18" />
-                    Back
-                </button>
+                    <button
+                        class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-blue-600 transition">
+                        <ArrowLeft :size="18" />
+                        Back
+                    </button>
                 </RouterLink>
             </div>
 
@@ -60,12 +60,13 @@ const authStore = useAuthStore()
                                 </p>
                             </div>
                         </div>
-
-                        <button
-                            class="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition">
-                            <Pencil :size="16" />
-                            Edit Profile
-                        </button>
+                        <RouterLink to="/profile/edit">
+                            <button
+                                class="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition">
+                                <Pencil :size="16" />
+                                Edit Profile
+                            </button>
+                        </RouterLink>
 
                     </div>
 
@@ -130,109 +131,136 @@ const authStore = useAuthStore()
                     </div>
                 </div>
 
-                <!-- Job Seeker Information -->
-                <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+             
+<!-- Job Seeker Information -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
 
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                                <BriefcaseBusiness :size="20" />
-                            </div>
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <BriefcaseBusiness :size="20" />
+            </div>
 
-                            <div>
-                                <h3 class="font-bold text-gray-900">
-                                    Job Seeker Information
-                                </h3>
-                                <p class="text-xs text-gray-400">
-                                    Your professional profile
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+            <div>
+                <h3 class="font-bold text-gray-900">
+                    Job Seeker Information
+                </h3>
+                <p class="text-xs text-gray-400">
+                    Your professional profile
+                </p>
+            </div>
+        </div>
+    </div>
 
-                    <div v-if="authStore.jobSeekerProfile">
+    <div v-if="authStore.jobSeekerProfile">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-                            <div>
-                                <div class="flex items-center gap-2 text-gray-400 mb-2">
-                                    <GraduationCap :size="17" />
-                                    <span class="text-xs">Education</span>
-                                </div>
-                                <p class="text-sm font-medium text-gray-800">
-                                    {{ authStore.jobSeekerProfile.education || 'Not provided' }}
-                                </p>
-                            </div>
-
-                            <div>
-                                <div class="flex items-center gap-2 text-gray-400 mb-2">
-                                    <BriefcaseBusiness :size="17" />
-                                    <span class="text-xs">Experience</span>
-                                </div>
-                                <p class="text-sm font-medium text-gray-800">
-                                    {{ authStore.jobSeekerProfile.experience || 'Not provided' }}
-                                </p>
-                            </div>
-
-                            <div>
-                                <div class="flex items-center gap-2 text-gray-400 mb-2">
-                                    <MapPin :size="17" />
-                                    <span class="text-xs">Location</span>
-                                </div>
-                                <p class="text-sm font-medium text-gray-800">
-                                    {{ authStore.jobSeekerProfile.location || 'Not provided' }}
-                                </p>
-                            </div>
-
-                            <div>
-                                <div class="flex items-center gap-2 text-gray-400 mb-2">
-                                    <FileText :size="17" />
-                                    <span class="text-xs">Resume</span>
-                                </div>
-                                <p class="text-sm font-medium text-gray-800">
-                                    {{ authStore.jobSeekerProfile.resume ? 'Uploaded' : 'Not uploaded' }}
-                                </p>
-                            </div>
-
-                        </div>
-
-                        <div class="mt-6 pt-5 border-t border-gray-100">
-                            <p class="text-xs text-gray-400 mb-2">
-                                Professional Summary
-                            </p>
-                            <p class="text-sm text-gray-600 leading-6">
-                                {{ authStore.jobSeekerProfile.bio || 'No professional summary added yet.' }}
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <!-- Empty State -->
-                    <div v-else class="text-center py-12">
-
-                        <div
-                            class="w-16 h-16 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                            <FileText :size="30" />
-                        </div>
-
-                        <h4 class="font-semibold text-gray-900">
-                            Complete Your Job Seeker Profile
-                        </h4>
-
-                        <p class="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
-                            Add your education, experience, skills, and resume to help employers understand your
-                            qualifications.
-                        </p>
-
-                        <button
-                            class="mt-5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition">
-                            Complete Profile
-                        </button>
-
-                    </div>
-
+            <!-- Education -->
+            <div>
+                <div class="flex items-center gap-2 text-gray-400 mb-2">
+                    <GraduationCap :size="17" />
+                    <span class="text-xs">Education</span>
                 </div>
+
+                <p class="text-sm font-medium text-gray-800">
+                    {{ authStore.jobSeekerProfile.education || 'Not provided' }}
+                </p>
+            </div>
+
+            <!-- Experience -->
+            <div>
+                <div class="flex items-center gap-2 text-gray-400 mb-2">
+                    <BriefcaseBusiness :size="17" />
+                    <span class="text-xs">Years of Experience</span>
+                </div>
+
+                <p class="text-sm font-medium text-gray-800">
+                    {{ authStore.jobSeekerProfile.experience_years ?? 'Not provided' }}
+                    <span v-if="authStore.jobSeekerProfile.experience_years !== null">
+                        years
+                    </span>
+                </p>
+            </div>
+
+            <!-- Address -->
+            <div>
+                <div class="flex items-center gap-2 text-gray-400 mb-2">
+                    <MapPin :size="17" />
+                    <span class="text-xs">Address</span>
+                </div>
+
+                <p class="text-sm font-medium text-gray-800">
+                    {{ authStore.jobSeekerProfile.address || 'Not provided' }}
+                </p>
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+                <div class="flex items-center gap-2 text-gray-400 mb-2">
+                    <CalendarDays :size="17" />
+                    <span class="text-xs">Date of Birth</span>
+                </div>
+
+                <p class="text-sm font-medium text-gray-800">
+                    {{ authStore.jobSeekerProfile.date_of_birth || 'Not provided' }}
+                </p>
+            </div>
+
+            <!-- Gender -->
+            <div>
+                <div class="flex items-center gap-2 text-gray-400 mb-2">
+                    <UserRound :size="17" />
+                    <span class="text-xs">Gender</span>
+                </div>
+
+                <p class="text-sm font-medium text-gray-800 capitalize">
+                    {{ authStore.jobSeekerProfile.gender || 'Not provided' }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="mt-6 pt-5 border-t border-gray-100">
+            <p class="text-xs text-gray-400 mb-2">
+                Professional Summary
+            </p>
+
+            <p class="text-sm text-gray-600 leading-6">
+                {{ authStore.jobSeekerProfile.bio || 'No professional summary added yet.' }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div v-else class="text-center py-12">
+
+        <div class="w-16 h-16 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <FileText :size="30" />
+        </div>
+
+        <h4 class="font-semibold text-gray-900">
+            Complete Your Job Seeker Profile
+        </h4>
+
+        <p class="text-sm text-gray-500 mt-2 max-w-sm mx-auto">
+            Add your education, experience, and personal information to help employers understand your qualifications.
+        </p>
+
+        <button
+            @click="$router.push('/profile/edit')"
+            class="mt-5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium transition"
+        >
+            Complete Profile
+        </button>
+
+    </div>
+
+</div>
+
             </div>
 
         </div>
