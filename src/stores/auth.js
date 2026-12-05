@@ -1,7 +1,13 @@
 
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import api from '../services/api';
+
+import {
+    registerAPI,
+    loginAPI,
+    fetchMeAPI,
+    logoutAPI
+} from '../services/auth';
 
 export const useAuthStore = defineStore('auth', () => {
 
@@ -11,10 +17,17 @@ export const useAuthStore = defineStore('auth', () => {
     );
 
     const token = ref(localStorage.getItem('token') || null);
+    const loading = ref(false);
+    const error = ref(null);
 
+    // Getters
     const role = computed(() => user.value?.role || null);
 
     const isAuthenticated = computed(() => !!token.value);
+
+    const jobSeekerProfile = computed(() =>
+        user.value?.job_seeker_profile || null
+    );
 
     // Save authentication data
     const setAuth = (data) => {
@@ -28,7 +41,7 @@ export const useAuthStore = defineStore('auth', () => {
     // Register
     const register = async (formData) => {
         try {
-            const response = await api.post('/register', formData);
+            const response = await registerAPI(formData);
 
             setAuth(response.data.data);
 
@@ -42,7 +55,7 @@ export const useAuthStore = defineStore('auth', () => {
     // Login
     const login = async (formData) => {
         try {
-            const response = await api.post('/login', formData);
+            const response = await loginAPI(formData);
 
             setAuth(response.data.data);
 
@@ -53,12 +66,42 @@ export const useAuthStore = defineStore('auth', () => {
         }
     };
 
+    // Fetch current user
+    const fetchMe = async () => {
+        loading.value = true;
+        error.value = null;
+
+        try {
+            const response = await fetchMeAPI();
+
+            user.value = response.data.data.user;
+
+            localStorage.setItem(
+                'user',
+                JSON.stringify(user.value)
+            );
+
+            return user.value;
+
+        } catch (err) {
+            error.value = err.response?.data?.message
+                || 'Failed to fetch user information';
+
+            throw err;
+
+        } finally {
+            loading.value = false;
+        }
+    };
+
     // Logout
     const logout = async () => {
         try {
-            await api.post('/logout');
+            await logoutAPI();
+
         } catch (error) {
             console.error('Logout API error:', error);
+
         } finally {
             user.value = null;
             token.value = null;
@@ -73,8 +116,12 @@ export const useAuthStore = defineStore('auth', () => {
         token,
         role,
         isAuthenticated,
+        jobSeekerProfile,
+        loading,
+        error,
         register,
         login,
+        fetchMe,
         logout,
     };
 });
